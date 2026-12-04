@@ -14,7 +14,7 @@ Live2D Cubism rig and layered source assets for **Koishi Komeiji**.
 
 ## Current Rig State
 - **Eye Blinking (`ParamEyeLOpen`, `ParamEyeROpen`):** Independent L/R blink with 5-key eye-white masks (`0.0, 0.1, 0.25, 0.5, 1.0`) aligned beneath the descending upper lashes and zero-area closure at `0.0` so irises stay cleanly clipped.
-- **Eye Gaze (`ParamEyeBallX`, `ParamEyeBallY`):** 3×3 iris movement (`±2.25 px` X, `±1.79 px` Y) clipped to `eyewhite_L/R`.
+- **Eye Gaze (`ParamEyeBallX`, `ParamEyeBallY`):** 3×3 iris movement (`±2.14 px` X, `±1.70 px` Y) clipped to `eyewhite_L/R`.
 - **Head XYZ (`ParamAngleX`, `ParamAngleY`, `ParamAngleZ`):**
   - `Head Z` rotation deformer pivoted at the neck/collar (`384.0, 150.0`, `±5.6°`).
   - Depth-layered 3×3 warp deformers (`Head Front XY`, `Head Face XY`, `Head Back XY`) with front-to-back parallax, neck anchoring on `face`, and restrained `Curved Surface` sway on `front_hair`.
