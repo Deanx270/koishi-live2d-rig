@@ -16,7 +16,10 @@ Live2D Cubism rig and layered source assets for **Koishi Komeiji**.
 - **Eye Blinking (`ParamEyeLOpen`, `ParamEyeROpen`):** Independent L/R blink with 5-key eye-white masks (`0.0, 0.1, 0.25, 0.5, 1.0`) aligned beneath the descending upper lashes and zero-area closure at `0.0` so irises stay cleanly clipped.
 - **Eye Gaze (`ParamEyeBallX`, `ParamEyeBallY`):** 3×3 iris movement (`±2.14 px` X, `±1.70 px` Y) clipped to `eyewhite_L/R`.
 - **Head XYZ (`ParamAngleX`, `ParamAngleY`, `ParamAngleZ`):**
-  - `Head Z` rotation deformer pivoted at the neck/collar (`384.0, 150.0`, `±5.6°`).
+  - `Head Z` rotation deformer pivoted at the neck/collar (`384.0, 150.0`, `±5.32°`).
   - Depth-layered 3×3 warp deformers (`Head Front XY`, `Head Face XY`, `Head Back XY`) with front-to-back parallax, neck anchoring on `face`, and restrained `Curved Surface` sway on `front_hair`.
   - `front_hair` layered above `eyebrow_L/R` and `eyelash_L/R` (`drawOrder = 510`).
-- **Mouth (`ParamMouthOpenY`):** Basic open/closed keyforms.
+- **Breathing (`ParamBreath`):**
+  - `Breath` warp deformer (`0.0, 1.0`) wrapping `Head Z`, `topwear`, `top_ribbon`, and `handwear` (`legwear` and `leg` remain anchored on `ROOT`).
+  - Subtle inhale lift (`-2.4 px` at chest/shoulders, `-2.0 px` on head, tapering to `0.0 px` at the waist) and slight chest/shoulder expansion (`±1.4 px`).
+- **Mouth (`ParamMouthOpenY`):** Placeholder keyforms (`0.0` and `1.0` currently share identical vertex positions; open/closed mouth deformation not yet rigged).
