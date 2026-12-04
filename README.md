@@ -22,4 +22,4 @@ Live2D Cubism rig and layered source assets for **Koishi Komeiji**.
 - **Breathing (`ParamBreath`):**
   - `Breath` warp deformer (`0.0, 1.0`) wrapping `Head Z`, `topwear`, `top_ribbon`, and `handwear` (`legwear` and `leg` remain anchored on `ROOT`).
   - Subtle inhale lift (`-2.4 px` at chest/shoulders, `-2.0 px` on head, tapering to `0.0 px` at the waist) and slight chest/shoulder expansion (`±1.4 px`).
-- **Mouth (`ParamMouthOpenY`):** Placeholder keyforms (`0.0` and `1.0` currently share identical vertex positions; open/closed mouth deformation not yet rigged).
+- **Mouth (`ParamMouthOpenY`):** Rigged `0.0` (closed smile) to `1.0` (open U-curve with inward corner tuck and center drop on the single-line `mouth` ArtMesh).
