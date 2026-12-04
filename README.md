@@ -1,0 +1,22 @@
+# Koishi Live2D Rig
+
+Live2D Cubism rig and layered source assets for **Koishi Komeiji**.
+
+## Repository Contents
+- `Koishi-Live2D.cmo3` — Active Live2D Cubism 5.3 project file containing the rigged model.
+- `Koishi-Separate-Face-Parts.psd` — 21-layer PSD with left/right split facial parts (`eyebrow_L/R`, `eyelash_L/R`, `eyewhite_L/R`, `irides_L/R`, `ears_L/R`, `front_hair`, `back_hair`, `headwear`, `face`, `nose`, `mouth`, `topwear`, `top_ribbon`, `handwear`, `legwear`, `leg`).
+- `See_through_NF4_Colab.ipynb` — Google Colab notebook used for the initial AI-assisted layer separation pass (used as a starting guide before manual cleanup and splitting in PhotoCraft).
+
+## Tools Used
+- **Initial Layer Separation:** [See-Through](https://github.com/shitagaki-lab/see-through) NF4 pipeline via Google Colab (`See_through_NF4_Colab.ipynb`).
+- **Manual Layer Cleanup & Separation:** **PhotoCraft** (open-source Photoshop alternative).
+- **Live2D Rigging & Preview:** **Live2D Cubism Editor 5.3.05 FREE**.
+
+## Current Rig State
+- **Eye Blinking (`ParamEyeLOpen`, `ParamEyeROpen`):** Independent L/R blink with 5-key eye-white masks (`0.0, 0.1, 0.25, 0.5, 1.0`) aligned beneath the descending upper lashes and zero-area closure at `0.0` so irises stay cleanly clipped.
+- **Eye Gaze (`ParamEyeBallX`, `ParamEyeBallY`):** 3×3 iris movement (`±2.25 px` X, `±1.79 px` Y) clipped to `eyewhite_L/R`.
+- **Head XYZ (`ParamAngleX`, `ParamAngleY`, `ParamAngleZ`):**
+  - `Head Z` rotation deformer pivoted at the neck/collar (`384.0, 150.0`, `±5.6°`).
+  - Depth-layered 3×3 warp deformers (`Head Front XY`, `Head Face XY`, `Head Back XY`) with front-to-back parallax, neck anchoring on `face`, and restrained `Curved Surface` sway on `front_hair`.
+  - `front_hair` layered above `eyebrow_L/R` and `eyelash_L/R` (`drawOrder = 510`).
+- **Mouth (`ParamMouthOpenY`):** Basic open/closed keyforms.
