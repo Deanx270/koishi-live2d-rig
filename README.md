@@ -15,7 +15,7 @@ Live2D Cubism rig and layered source assets for **Koishi Komeiji**.
 ## Current Rig State
 - **Eye Blinking (`ParamEyeLOpen`, `ParamEyeROpen`):** Independent L/R blink with 5-key eye-white masks (`0.0, 0.1, 0.25, 0.5, 1.0`) aligned beneath the descending upper lashes and zero-area closure at `0.0` so irises stay cleanly clipped.
 - **Eye Smile (`ParamEyeLSmile`, `ParamEyeRSmile`):** 2D `EyeOpen × EyeSmile` grids on `eyelash_L/R` (`[0.0, 0.5, 1.0] × [0.0, 1.0]`) and `eyewhite_L/R` (`[0.0, 0.1, 0.25, 0.5, 1.0] × [0.0, 1.0]`), lifting the lower lid cleanly on open smiles and arching closed blinks into cheerful `◠` curves with zero iris bleed.
-- **Eyebrows (`ParamBrowLY/RY`, `ParamBrowLX/RX`, `ParamBrowLAngle/RAngle`, `ParamBrowLForm/RForm`):** Nested `Brow L/R XY` (`3×3` position) and `Brow L/R Angle` (`±13°` tilt) warp deformers under `Head Front XY`, wrapping `eyebrow_L/R` with `-1.0 / 0.0 / +1.0` `Form` keys (scowl arch vs. cheerful dome) for independent and combinable L/R expressions.
+- **Eyebrows (`ParamBrowLY/RY`, `ParamBrowLX/RX`, `ParamBrowLAngle/RAngle`, `ParamBrowLForm/RForm`):** Nested `Brow L/R XY` (`3×3` position) and `Brow L/R Angle` (`±13°` tilt) warp deformers under `Head Front XY`, wrapping HQ `256×128` redrawn `eyebrow_L/R` meshes (matching the original curves at `drawOrder = 520` above `front_hair`) with `-1.0 / 0.0 / +1.0` `Form` keys (scowl arch vs. cheerful dome) for independent and combinable L/R expressions.
 - **Eye Gaze (`ParamEyeBallX`, `ParamEyeBallY`):** 3×3 iris movement (`±2.14 px` X, `±1.70 px` Y) clipped to `eyewhite_L/R`.
 - **Head XYZ (`ParamAngleX`, `ParamAngleY`, `ParamAngleZ`):**
   - `Head Z` rotation deformer pivoted at the neck/collar (`384.0, 150.0`, `±5.32°`).
