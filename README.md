@@ -27,6 +27,7 @@ Live2D Cubism rig and layered source assets for **Koishi Komeiji**.
 - **Mouth (`ParamMouthOpenY`, `ParamMouthForm`):**
   - 4 painted open-mouth sub-meshes (`mouth_inside`, `mouth_tongue` clipped inside `mouth_inside`, `mouth_upper_lip`, `mouth_lower_lip`) plus an HQ `128×128` redraw of the closed `mouth` smile preserving the original shape (with a subtly widened center break), rigged across `ParamMouthOpenY` (`0.0, 0.14, 0.32, 0.65, 1.0`) with proportional width (`~17.5 px` closed to `~16.5 px` open) and a subtle shadowed tongue (no upper teeth on normal speech).
   - Wrapped in a `Mouth Form` warp deformer (`ParamMouthForm`: `-1.0` pout/`"o"`, `0.0` neutral, `+1.0` smile/`:D`).
+- **Cheek Blush (`ParamCheek`):** Soft coral-rose blush glow and delicate anime hatch strokes (`cheek_blush` `256×64` ArtMesh under `Head Face XY`, `drawOrder = 501`, clipped to `face`), fading smoothly from `0.0` to `0.92` opacity across `0.0 → 1.0`.
 - **Hair & Ribbon Physics (`ParamHairFront`, `ParamHairSide`, `ParamHairBack`):**
   - 5 anchored sway warp deformers (`-1.0, 0.0, 1.0`): `Hair Front Sway` and `Hair Side Sway` on `front_hair`, `Hat Ribbon Sway` on `headwear` (hat dome/brim pinned while the left yellow ribbon bounces), `Coat Tails Sway` on `top_ribbon`, and `Hair Back Sway` on `back_hair`.
   - 3 two-segment pendulum physics groups in `Physics Settings` (`Hair Front`, `Hair Side & Ribbon`, `Hair Back`) at `60 FPS`, driven by `Angle X/Y/Z`, `Body X/Z`, and `Breath`.
