@@ -20,9 +20,9 @@ Live2D Cubism rig and layered source assets for **Koishi Komeiji**.
 - **Head XYZ (`ParamAngleX`, `ParamAngleY`, `ParamAngleZ`):**
   - `Head Z` rotation deformer pivoted at the neck/collar (`384.0, 150.0`, `±5.32°`).
   - Depth-layered 3×3 warp deformers (`Head Front XY`, `Head Face XY`, `Head Back XY`) with front-to-back parallax, neck anchoring on `face`, and restrained `Curved Surface` sway on `front_hair`.
-  - `front_hair` layered above `eyebrow_L/R` and `eyelash_L/R` (`drawOrder = 510`).
+  - `front_hair` (`drawOrder = 510`) sits above `eyelash_L/R` (`500`), while `eyebrow_L/R` sit on top at `drawOrder = 520`.
 - **Breathing (`ParamBreath`):**
-  - `Breath` warp deformer (`0.0, 1.0`) wrapping `Head Z`, `topwear`, `top_ribbon`, and `handwear` (`legwear` and `leg` remain anchored on `ROOT`).
+  - `Breath` warp deformer (`0.0, 1.0`) inside `Body Z → Body XY`, wrapping `Head Z`, `topwear`, `top_ribbon`, and `handwear`.
   - Subtle inhale lift (`-2.4 px` at chest/shoulders, `-2.0 px` on head, tapering to `0.0 px` at the waist) and slight chest/shoulder expansion (`±1.4 px`).
 - **Mouth (`ParamMouthOpenY`, `ParamMouthForm`):**
   - 4 painted open-mouth sub-meshes (`mouth_inside`, `mouth_tongue` clipped inside `mouth_inside`, `mouth_upper_lip`, `mouth_lower_lip`) plus an HQ `128×128` redraw of the closed `mouth` smile preserving the original shape (with a subtly widened center break), rigged across `ParamMouthOpenY` (`0.0, 0.14, 0.32, 0.65, 1.0`) with proportional width (`~17.5 px` closed to `~16.5 px` open) and a subtle shadowed tongue (no upper teeth on normal speech).
@@ -31,3 +31,7 @@ Live2D Cubism rig and layered source assets for **Koishi Komeiji**.
 - **Hair & Ribbon Physics (`ParamHairFront`, `ParamHairSide`, `ParamHairBack`):**
   - 5 anchored sway warp deformers (`-1.0, 0.0, 1.0`): `Hair Front Sway` and `Hair Side Sway` on `front_hair`, `Hat Ribbon Sway` on `headwear` (hat dome/brim pinned while the left yellow ribbon bounces), `Coat Tails Sway` on `top_ribbon`, and `Hair Back Sway` on `back_hair`.
   - 3 two-segment pendulum physics groups in `Physics Settings` (`Hair Front`, `Hair Side & Ribbon`, `Hair Back`) at `60 FPS`, driven by `Angle X/Y/Z`, `Body X/Z`, and `Breath`.
+- **Body XYZ & Skirt Follow-Through (`ParamBodyAngleX`, `ParamBodyAngleY`, `ParamBodyAngleZ`):**
+  - **Upper Body (`Body Z → Body XY → Breath`):** `Body Z` rotation deformer pivoted at the waist (`384.0, 330.0`, `±4.2°`) wrapping `Body XY` (`6×6`, `±9.2 px` lean with 2.5D sleeve/shoulder depth on `Body X`, `-6.6 / +7.6 px` pitch & chest tuck on `Body Y`), tapered smoothly at the waist seam.
+  - **Skirt (`Skirt Body XY → Skirt Body Z → legwear`):** Waist-matched `±2.2 px` XY / `±4.2°` Z seam with `±6.2 px` bell-skirt hem sway, crouching flare, and Z-lag follow-through.
+  - **Legs (`Legs Body XY → Legs Body Z → leg`):** Subtle upper-thigh hip shift (`±2.0 px` / `±2.2°`) tapering smoothly to `0.0` below `y = 540` so knees, socks, and boots stay firmly planted.
