@@ -2,6 +2,8 @@
 
 Live2D Cubism rig and layered source assets for **Koishi Komeiji**.
 
+The artwork is based on Koishi's sprite from **Touhou 14.5: Shinpiroku - Urban Legend in Limbo**, redrawn into a front-view illustration and separated into individual layers for Live2D rigging.
+
 ## Preview
 
 | Idle & Live Physics | Facial Expressions & Blush | Body Sway & Skirt Follow-Through |
