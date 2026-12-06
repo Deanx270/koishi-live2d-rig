@@ -2,10 +2,19 @@
 
 Live2D Cubism rig and layered source assets for **Koishi Komeiji**.
 
+## Preview
+
+| Idle & Live Physics | Facial Expressions & Blush | Body Sway & Skirt Follow-Through |
+| :---: | :---: | :---: |
+| ![Koishi Idle & Physics](assets/koishi-idle-physics.webp) | ![Koishi Facial Expressions](assets/koishi-expressions.webp) | ![Koishi Body Sway](assets/koishi-body-sway.webp) |
+| Head motion, blink, breath & 60 FPS hair/skirt/ribbon physics ([MP4](assets/koishi-idle-physics.mp4)) | Synced L/R blink, `EyeSmile`, `Brow` lift/form, `Mouth` & `Cheek` blush ([MP4](assets/koishi-expressions.mp4)) | `Body X/Y/Z` lean & pitch with waist seam & skirt follow-through ([MP4](assets/koishi-body-sway.mp4)) |
+
 ## Repository Contents
 - `Koishi-Live2D.cmo3` — Active Live2D Cubism 5.3 project file containing the rigged model.
 - `Koishi-Separate-Face-Parts.psd` — 21-layer PSD with left/right split facial parts (`eyebrow_L/R`, `eyelash_L/R`, `eyewhite_L/R`, `irides_L/R`, `ears_L/R`, `front_hair`, `back_hair`, `headwear`, `face`, `nose`, `mouth`, `topwear`, `top_ribbon`, `handwear`, `legwear`, `leg`).
 - `See_through_NF4_Colab.ipynb` — Google Colab notebook used for the initial AI-assisted layer separation pass (used as a starting guide before manual cleanup and splitting in PhotoCraft).
+- `animate_koishi.py` — Pure-stdlib Python driver for automating synchronized L/R facial expressions and 50 Hz `Body X/Y/Z` physics sweeps inside Cubism's **Physics Settings** preview window (`expr`, `body`, `all`).
+- `assets/` — 30 FPS animated `.webp` previews embedded above and their optimized full-resolution `.mp4` captures.
 
 ## Tools Used
 - **Initial Layer Separation:** [See-Through](https://github.com/shitagaki-lab/see-through) NF4 pipeline via Google Colab (`See_through_NF4_Colab.ipynb`).
